@@ -1,65 +1,94 @@
-import Image from "next/image";
+import {
+  DollarSign,
+  Receipt,
+  ShoppingBag,
+  TrendingUp,
+} from "lucide-react";
 
-export default function Home() {
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/dashboard/app-sidebar";
+import { AppHeader } from "@/components/dashboard/app-header";
+import { KpiCard } from "@/components/dashboard/kpi-card";
+import { SalesOverviewChart } from "@/components/dashboard/sales-overview-chart";
+import { CategoryDonutChart } from "@/components/dashboard/category-donut-chart";
+import { HourlyTrendChart } from "@/components/dashboard/hourly-trend-chart";
+import { TerminalsStatus } from "@/components/dashboard/terminals-status";
+import { RecentTransactions } from "@/components/dashboard/recent-transactions";
+import { SettingsFab } from "@/components/dashboard/settings-fab";
+
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset className="bg-muted/30">
+        <AppHeader />
+
+        <main className="flex-1 space-y-6 p-6 lg:p-8">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              Panel POS
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Resumen operativo · Sucursal Centro · Hoy 1 may, 2026
+            </p>
+          </div>
+
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <KpiCard
+              title="Ventas hoy"
+              value="$48,720"
+              delta={12.4}
+              hint="vs ayer"
+              icon={DollarSign}
+              accent="primary"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <KpiCard
+              title="Tickets emitidos"
+              value="312"
+              delta={8.1}
+              hint="vs ayer"
+              icon={Receipt}
+              accent="emerald"
+            />
+            <KpiCard
+              title="Ticket promedio"
+              value="$156.15"
+              delta={3.9}
+              hint="vs ayer"
+              icon={TrendingUp}
+              accent="amber"
+            />
+            <KpiCard
+              title="Productos vendidos"
+              value="1,284"
+              delta={-2.3}
+              hint="vs ayer"
+              icon={ShoppingBag}
+              accent="rose"
+            />
+          </section>
+
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <SalesOverviewChart />
+            </div>
+            <CategoryDonutChart />
+          </section>
+
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <HourlyTrendChart />
+            </div>
+            <TerminalsStatus />
+          </section>
+
+          <section>
+            <RecentTransactions />
+          </section>
+        </main>
+
+        <SettingsFab />
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
